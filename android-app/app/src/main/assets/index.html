@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1020"><title>AI Discuss</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#121c32;--muted:#9aa9c6;--line:#273653;--violet:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#29205b 0,transparent 36%),var(--bg);color:#f8fafc;font:15px system-ui,-apple-system,sans-serif;padding:18px 14px 38px}
+.wrap{max-width:680px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:8px 0 24px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:grid;place-items:center;font-size:22px;font-weight:800}.brand{font-size:20px;font-weight:800}.sub,.muted{color:var(--muted);font-size:12px}.tag{margin-left:auto;border:1px solid #51418a;color:#c4b5fd;padding:5px 9px;border-radius:20px;font-size:10px}
+h1{font-size:26px;line-height:1.15;margin:0 0 9px}.lead{color:var(--muted);margin:0 0 20px;line-height:1.5}.card{background:linear-gradient(145deg,rgba(22,34,59,.96),rgba(15,24,43,.96));border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;padding:5px 9px;border-radius:30px;background:#153c35;color:#86efac}.premium{background:#35265e;color:#d8b4fe}.price{font-size:25px;font-weight:850;margin-top:8px}.price small{font-size:12px;color:var(--muted);font-weight:500}
+input,textarea{width:100%;border:1px solid #344563;border-radius:11px;background:#0b1528;color:white;padding:12px;font:14px system-ui;margin-top:8px;outline:none}textarea{min-height:95px;resize:vertical}.fieldlabel{display:block;color:#b8c5dc;font-size:12px;margin-top:10px}
+button{border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#7c3aed,#4f46e5);color:white;font-size:14px;font-weight:750;margin-top:10px;width:100%}button.secondary{background:#243451}
+.provider{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:10px;background:#0d172a}.provider summary{font-weight:700;cursor:pointer}.provider small{color:var(--muted)}.result{white-space:pre-wrap;line-height:1.5;font-size:13px;margin-top:10px;color:#e5e7eb}.status{font-size:11px;color:#fbbf24;margin-top:6px}.ok{color:#86efac}.bad{color:#fca5a5}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#71819f;font-size:11px;margin-top:22px}.filebox{border:1px dashed #586b91;border-radius:12px;padding:13px;margin-top:12px}.fileinfo{font-size:12px;color:#cbd5e1;margin-top:8px;white-space:pre-wrap}
+</style></head><body><main class="wrap">
+<header class="top"><div class="logo">AI</div><div><div class="brand">AI Discuss</div><div class="sub">Çoklu yapay zekâ karşılaştırma</div></div><span class="tag">ANDROID BETA</span></header>
+<h1>Bir soru.<br>Birden fazla yapay zekâ.</h1><p class="lead">Sağlayıcılarını bağla, aynı soruyu gönder ve cevapları karşılaştır.</p>
+<section class="card"><div class="row"><b>Ücretsiz plan</b><span class="pill">ÜCRETSİZ</span></div><div class="price">$0 <small>/ sürekli</small></div></section>
+<section class="card"><div class="row"><b>AI Discuss Premium</b><span class="pill premium">PREMIUM</span></div><div class="price">$30 <small>/ yıl</small></div><p class="note">Bu yalnızca plan fiyatı gösterimidir. Gerçek abonelik/ödeme sistemi henüz bağlı değil; uygulama şu anda ücret almaz.</p></section>
+<section class="card"><b>1. AI sağlayıcılarını bağla</b><p class="note">API anahtarlarını gir. Anahtarlar uygulama sunucusuna gönderilmez ve uygulama kapanınca silinir.</p><div id="providers"></div></section>
+<section class="card"><b>2. Dosya ekle ve sorunu gönder</b>
+<div class="filebox"><input id="file" type="file" accept=".txt,.md,.csv,.json,.xml,.pdf,.docx,image/*"><div class="note">Dosya başına en fazla 500 MB. Bu sürümde AI metin analizi TXT, MD, CSV, JSON ve XML dosyalarında çalışır. PDF, Word ve görseller sonraki sürüm için.</div><div id="fileinfo" class="fileinfo">Henüz dosya seçilmedi.</div><button class="secondary" type="button" onclick="clearFile()">Dosyayı kaldır</button></div>
+<textarea id="question" placeholder="Bir soru yaz..."></textarea><p class="note">Seçilen metin dosyasının içeriği soruya eklenir.</p><button id="run" onclick="runDiscussion()">Seçilen AI'lara sor</button><div id="results"></div></section>
+<p class="note">API sağlayıcılarının kendi ücretleri, kotaları ve dosya bağlam sınırları vardır. 500 MB, uygulamanın dosya seçme üst sınırıdır; yapay zekânın tek seferde okuyabileceği metin miktarı değildir.</p>
+<div class="footer">AI Discuss Android 0.3.0 · Dosya ekleme test sürümü</div>
+</main>
+<script>
+const list=[
+{id:"openai",name:"OpenAI / GPT",url:"https://api.openai.com/v1",model:"gpt-4o-mini",protocol:"openai"},
+{id:"claude",name:"Anthropic / Claude",url:"https://api.anthropic.com",model:"claude-3-5-haiku-latest",protocol:"anthropic"},
+{id:"gemini",name:"Google / Gemini",url:"https://generativelanguage.googleapis.com",model:"gemini-2.0-flash",protocol:"gemini"},
+{id:"grok",name:"xAI / Grok",url:"https://api.x.ai/v1",model:"grok-3-mini",protocol:"openai"},
+{id:"deepseek",name:"DeepSeek",url:"https://api.deepseek.com/v1",model:"deepseek-chat",protocol:"openai"},
+{id:"qwen",name:"Qwen",url:"https://dashscope-intl.aliyuncs.com/compatible-mode/v1",model:"qwen-plus",protocol:"openai"},
+{id:"mistral",name:"Mistral",url:"https://api.mistral.ai/v1",model:"mistral-small-latest",protocol:"openai"},
+{id:"llama",name:"Llama (OpenAI uyumlu servis)",url:"",model:"llama-3.3-70b-versatile",protocol:"openai"},
+{id:"perplexity",name:"Perplexity",url:"https://api.perplexity.ai",model:"sonar",protocol:"openai"},
+{id:"glm",name:"Z.AI / GLM",url:"https://api.z.ai/api/paas/v4",model:"glm-4.5-flash",protocol:"openai"},
+{id:"kimi",name:"Moonshot / Kimi",url:"https://api.moonshot.ai/v1",model:"kimi-k2-0905-preview",protocol:"openai"},
+{id:"groq",name:"Groq (Llama vb.)",url:"https://api.groq.com/openai/v1",model:"llama-3.3-70b-versatile",protocol:"openai"}];
+let seq=0;const pending={};let attachedText="",attachedName="";
+const root=document.getElementById("providers");
+list.forEach(p=>{const d=document.createElement("details");d.className="provider";d.innerHTML='<summary>'+p.name+' <small> · '+p.protocol+'</small></summary><label class="fieldlabel">API adresi</label><input id="'+p.id+'_url" value="'+p.url+'" placeholder="https://..."><label class="fieldlabel">API anahtarı</label><input id="'+p.id+'_key" type="password" autocomplete="off" placeholder="API key"><label class="fieldlabel">Model adı</label><input id="'+p.id+'_model" value="'+p.model+'"><label class="fieldlabel"><input id="'+p.id+'_selected" type="checkbox" style="width:auto;margin-right:7px"> Karşılaştırmaya ekle</label><div class="status" id="'+p.id+'_status">● Henüz bağlanmadı</div>';root.appendChild(d)});
+window.onNativeFileSelected=(name,size,text,error)=>{
+ const info=document.getElementById("fileinfo");
+ if(error){attachedText="";attachedName="";info.textContent="⚠ "+name+": "+error;return}
+ attachedName=name;attachedText=text;
+ const mb=size>0?(size/1048576).toFixed(2)+" MB":"Boyut bilinmiyor";
+ info.textContent="✓ "+name+" · "+mb+" · Metin içeriği hazır";
+};
+document.getElementById("file").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>500*1024*1024){e.target.value="";attachedText="";attachedName="";document.getElementById("fileinfo").textContent="Dosya 500 MB sınırını aşıyor.";return}
+ document.getElementById("fileinfo").textContent="Dosya açılıyor…";
+});
+function clearFile(){document.getElementById("file").value="";attachedText="";attachedName="";document.getElementById("fileinfo").textContent="Dosya kaldırıldı."}
+window.receiveResult=(id,success,text)=>{const item=pending[id];if(!item)return;const box=document.getElementById(item.provider+"_result");box.className="result "+(success?"ok":"bad");box.textContent=(success?"✓ ":"Hata: ")+text;document.getElementById(item.provider+"_status").textContent=success?"● Cevap alındı":"● Bağlantı hatası";document.getElementById(item.provider+"_status").className="status "+(success?"ok":"bad");delete pending[id]};
+function runDiscussion(){
+ let q=document.getElementById("question").value.trim();if(!q&&!attachedText){alert("Bir soru yaz veya desteklenen bir metin dosyası ekle.");return}
+ if(attachedText)q+=(q?"\n\n":"")+"Ekli dosya: "+attachedName+"\nDosya içeriği:\n"+attachedText;
+ const chosen=list.filter(p=>document.getElementById(p.id+"_selected").checked);if(!chosen.length){alert("En az bir sağlayıcı seç.");return}
+ const results=document.getElementById("results");results.innerHTML="";
+ chosen.forEach(p=>{
+ const url=document.getElementById(p.id+"_url").value.trim(),key=document.getElementById(p.id+"_key").value.trim(),model=document.getElementById(p.id+"_model").value.trim();
+ const box=document.createElement("div");box.className="provider";const title=document.createElement("b");title.textContent=p.name;const out=document.createElement("div");out.className="result";out.id=p.id+"_result";out.textContent="Yanıt bekleniyor…";box.appendChild(title);box.appendChild(out);results.appendChild(box);
+ if(!url||!key||!model){out.className="result bad";out.textContent="API adresi, anahtar ve model adı gerekli.";return}
+ document.getElementById(p.id+"_status").textContent="● Bağlanıyor…";const id=String(++seq);pending[id]={provider:p.id};
+ if(!window.NativeAI){out.textContent="Android bağlantısı bulunamadı.";return}NativeAI.ask(p.id,url,key,model,p.protocol,q,id);
+ });
+}
+</script></body></html>

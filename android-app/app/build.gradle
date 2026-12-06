@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ai.discuss.mobile'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ai.discuss.mobile'
+        minSdk 23
+        targetSdk 35
+        versionCode 3
+        versionName '0.3.0'
+    }
+}
