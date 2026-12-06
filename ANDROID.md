@@ -1,25 +1,30 @@
 # AI Discuss on Android (Firefox)
 
-This mobile build adapts the existing AI Discuss extension for Firefox Android.
+This mobile build adapts AI Discuss for Firefox Android.
+
+## Supported web sessions
+- ChatGPT
+- Claude
+- Gemini
+- Grok (experimental adapter)
 
 ## What it does
-- Opens the existing console from the Firefox toolbar popup.
-- Uses content scripts on ChatGPT, Claude, and Gemini tabs.
-- Sends prompts through the already signed-in web pages and captures their visible replies.
+- Opens the AI Discuss console from the Firefox toolbar popup.
+- Uses content scripts on supported AI website tabs.
+- Sends prompts through pages where you have signed in yourself and attempts to capture visible replies.
 - Keeps discussion data in browser-local storage when session storage is unavailable.
 
-## Install status
-This is a Firefox Android extension build, not a standalone APK. Firefox requires extensions to be signed by Mozilla for normal installation on Android. The manifest in this branch is prepared for AMO signing; it must be packaged and submitted to addons.mozilla.org before it can be installed through the normal Firefox Android add-ons flow.
-
-## Setup after it is signed
+## Setup after signing
 1. Install the signed AI Discuss add-on in Firefox for Android.
-2. Open ChatGPT, Claude, and/or Gemini in Firefox tabs and sign in to each provider yourself.
+2. Open ChatGPT, Claude, Gemini, and/or Grok in Firefox tabs and sign in to each provider yourself.
 3. Refresh each AI tab once after installation.
 4. Open AI Discuss from the Firefox toolbar.
 5. Select connected AIs and send a prompt.
 
 ## Important limitations
-- This uses each provider's website interface, not an official API. Provider page changes can break selectors.
-- This does not import sessions from separate native Android apps. Sign in to the providers inside Firefox.
+- This uses provider website interfaces, not official APIs. Website changes can break selectors.
+- Grok support is experimental and has not been tested on a physical Android device. Its web interface may behave differently in Firefox.
+- This does not import sessions from separate native Android apps. Sign in to provider websites inside Firefox.
 - Never share browser profile data, cookies, passwords, or session tokens.
-- This build has not yet passed Mozilla's review or on-device testing. Do not treat it as a finished APK.
+- This is a Firefox Android extension build, not a standalone APK.
+- It has not passed Mozilla review or on-device testing. Do not treat it as a finished release.
