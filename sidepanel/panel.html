@@ -46,6 +46,12 @@
           <span class="target-name gemini">Gemini</span>
           <span class="status" id="settings-status-gemini"><i class="fas fa-circle"></i> -</span>
         </label>
+        <label class="target-label">
+          <input type="checkbox" id="settings-target-grok" checked>
+          <span class="ai-icon"><i class="fas fa-comment"></i></span>
+          <span class="target-name grok">Grok</span>
+          <span class="status" id="settings-status-grok"><i class="fas fa-circle"></i> -</span>
+        </label>
       </section>
       <div class="version-info">
         <span class="version-text">Version <span id="version-number">-</span></span>
@@ -88,6 +94,8 @@
               class="fas fa-bolt"></i> ChatGPT</button>
           <button class="mention-btn gemini" data-mention="@Gemini" title="Mention Gemini for targeted evaluation"><i
               class="fas fa-gem"></i> Gemini</button>
+          <button class="mention-btn grok" data-mention="@Grok" title="Mention Grok for targeted evaluation"><i
+              class="fas fa-comment"></i> Grok</button>
         </div>
         <textarea id="message-input"
           placeholder="Enter message...&#10;&#10;Mutual review: /mutual (based on current responses)&#10;One-way: @Claude evaluate @ChatGPT"
@@ -130,6 +138,10 @@
             <label class="participant-option">
               <input type="checkbox" name="participant" value="gemini">
               <span class="target-name gemini">Gemini</span>
+            </label>
+            <label class="participant-option">
+              <input type="checkbox" name="participant" value="grok">
+              <span class="target-name grok">Grok</span>
             </label>
           </div>
           <p class="hint">Please select 2 participants</p>
