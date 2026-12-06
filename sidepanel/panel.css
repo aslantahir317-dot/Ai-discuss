@@ -1310,3 +1310,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .mode-btn { padding: 9px 5px; font-size: 11px; }
   .participant-options { flex-wrap: wrap; }
 }
+
+
+/* Optional annual Premium plan — pricing display only */
+.plan-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 12px;
+  padding: 13px 15px;
+  border: 1px solid rgba(139, 92, 246, .38);
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(39, 31, 77, .92), rgba(17, 27, 51, .96));
+}
+.plan-copy { display: flex; flex-direction: column; gap: 3px; }
+.plan-copy strong { color: #f8fafc; font-size: 13px; }
+.plan-copy span, .plan-price span { color: #a5b4fc; font-size: 10px; }
+.plan-price { display: flex; align-items: baseline; gap: 4px; }
+.plan-price strong { color: #fff; font-size: 22px; }
+.plan-card p { grid-column: 1 / -1; color: #cbd5e1; font-size: 10px; margin: 2px 0 0; }
