@@ -1,6 +1,6 @@
 // AI Panel - Side Panel Controller
 
-const AI_TYPES = ['claude', 'chatgpt', 'gemini'];
+const AI_TYPES = ['claude', 'chatgpt', 'gemini', 'grok'];
 
 // Cross-reference action keywords (inserted into message)
 const CROSS_REF_ACTIONS = {
@@ -20,7 +20,8 @@ const logContainer = document.getElementById('log-container');
 const connectedTabs = {
   claude: null,
   chatgpt: null,
-  gemini: null
+  gemini: null,
+  grok: null
 };
 
 // Discussion Mode State
@@ -180,6 +181,7 @@ function getAITypeFromUrl(url) {
   if (url.includes('claude.ai')) return 'claude';
   if (url.includes('chat.openai.com') || url.includes('chatgpt.com')) return 'chatgpt';
   if (url.includes('gemini.google.com')) return 'gemini';
+  if (url.includes('grok.com')) return 'grok';
   return null;
 }
 
@@ -282,7 +284,7 @@ function parseMessage(message) {
     const afterArrow = message.substring(arrowIndex + 2).trim();  // Skip "<-"
 
     // Extract targets (before arrow)
-    const mentionPattern = /@(claude|chatgpt|gemini)/gi;
+    const mentionPattern = /@(claude|chatgpt|gemini|grok)/gi;
     const targetMatches = [...beforeArrow.matchAll(mentionPattern)];
     const targetAIs = [...new Set(targetMatches.map(m => m[1].toLowerCase()))];
 
@@ -312,7 +314,7 @@ function parseMessage(message) {
   }
 
   // Pattern-based detection for @ mentions
-  const mentionPattern = /@(claude|chatgpt|gemini)/gi;
+  const mentionPattern = /@(claude|chatgpt|gemini|grok)/gi;
   const matches = [...message.matchAll(mentionPattern)];
   const mentions = [...new Set(matches.map(m => m[1].toLowerCase()))];
 
@@ -1684,6 +1686,7 @@ function generateDiscussionHTML() {
     .response.gemini {
       border-left-color: #3b82f6;
     }
+    .response.grok { border-left-color: #111827; }
     .ai-name {
       font-weight: 600;
       font-size: 16px;
@@ -1702,6 +1705,7 @@ function generateDiscussionHTML() {
     .ai-name.gemini {
       background: #3b82f6;
     }
+    .ai-name.grok { background: #111827; }
     .response-content {
       padding: 16px;
       background: white;
