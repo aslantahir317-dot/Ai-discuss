@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1020"><title>AI Discuss</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#121c32;--muted:#9aa9c6;--line:#273653;--violet:#8b5cf6;--cyan:#67e8f9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#29205b 0,transparent 36%),var(--bg);color:#f8fafc;font:15px system-ui,-apple-system,sans-serif;padding:22px 17px 38px}
+.wrap{max-width:620px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:8px 0 26px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:grid;place-items:center;font-size:22px;font-weight:800}.brand{font-size:20px;font-weight:800;letter-spacing:.2px}.sub{color:var(--muted);font-size:12px}.tag{margin-left:auto;border:1px solid #51418a;color:#c4b5fd;padding:5px 9px;border-radius:20px;font-size:10px}
+h1{font-size:27px;line-height:1.15;margin:0 0 9px}.lead{color:var(--muted);margin:0 0 23px;line-height:1.5}
+.card{background:linear-gradient(145deg,rgba(22,34,59,.96),rgba(15,24,43,.96));border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.section{font-size:15px;font-weight:750}.hint{color:var(--muted);font-size:12px;margin-top:4px}
+.pill{font-size:11px;padding:5px 9px;border-radius:30px;background:#153c35;color:#86efac}.premium{background:#35265e;color:#d8b4fe}
+.planprice{font-size:26px;font-weight:850}.planprice small{font-size:12px;color:var(--muted);font-weight:500}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.model{border:1px solid var(--line);border-radius:13px;padding:12px;background:#0d172a}.model b{display:block;font-size:13px}.model span{display:block;color:var(--muted);font-size:11px;margin-top:4px}.status{font-size:10px;color:#fcd34d;margin-top:8px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px}
+button{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#7c3aed,#4f46e5);color:white;font-size:14px;font-weight:750;margin-top:12px}
+button:disabled{opacity:.55}
+.footer{text-align:center;color:#71819f;font-size:11px;margin-top:22px}
+@media(max-width:370px){.models{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="logo">AI</div><div><div class="brand">AI Discuss</div><div class="sub">One question. Multiple perspectives.</div></div><span class="tag">ANDROID BETA</span></header>
+<h1>Bir soru.<br>Birden fazla yapay zekâ.</h1>
+<p class="lead">Modelleri seç, cevaplarını karşılaştır ve ortak bir sonuca ulaş.</p>
+<section class="card"><div class="row"><div><div class="section">Ücretsiz plan</div><div class="hint">Temel özellikler · ödeme gerekmez</div></div><span class="pill">ÜCRETSİZ</span></div><div class="planprice" style="margin-top:10px">$0 <small>/ sürekli</small></div></section>
+<section class="card"><div class="row"><div><div class="section">AI Discuss Premium</div><div class="hint">İsteğe bağlı yıllık üyelik</div></div><span class="pill premium">PREMIUM</span></div><div class="planprice" style="margin-top:10px">$10 <small>/ yıl</small></div><p class="note">Premium ödeme ve abonelik altyapısı henüz etkin değil. Şu anda ücret alınmaz.</p></section>
+<section class="card"><div class="section">Model kataloğu</div><div class="hint">Örnek model seçenekleri · bağlantı henüz kurulmadı</div>
+<div class="models">
+<div class="model"><b>Qwen</b><span>Açık model · ücretsiz seçenek</span><div class="status">● Bağlantı bekliyor</div></div>
+<div class="model"><b>Llama</b><span>Açık model · ücretsiz seçenek</span><div class="status">● Bağlantı bekliyor</div></div>
+<div class="model"><b>GPT</b><span>Harici sağlayıcı · ücretli olabilir</span><div class="status">● Bağlantı bekliyor</div></div>
+<div class="model"><b>Claude</b><span>Harici sağlayıcı · ücretli olabilir</span><div class="status">● Bağlantı bekliyor</div></div>
+<div class="model"><b>Gemini</b><span>Harici sağlayıcı · ücretsiz kota/ücret</span><div class="status">● Bağlantı bekliyor</div></div>
+<div class="model"><b>Grok</b><span>Harici sağlayıcı · ücretli olabilir</span><div class="status">● Bağlantı bekliyor</div></div>
+</div></section>
+<section class="card"><div class="section">AI tartışması</div><p class="note">Birden fazla modelin aynı soruya cevap vermesi, cevapları değerlendirmesi ve ortak sonuç üretmesi için sunucu bağlantısı gerekiyor. Bu özellik henüz etkin değil.</p><button disabled>AI tartışmasını başlat · yakında</button></section>
+<div class="footer">AI Discuss Android 0.1.0 · Test sürümü</div>
+</main></body></html>
