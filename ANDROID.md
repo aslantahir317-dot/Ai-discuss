@@ -7,6 +7,7 @@ This mobile build adapts AI Discuss for Firefox Android.
 - Claude
 - Gemini
 - Grok (experimental adapter)
+- Sumus workspace shortcut (opens the Sumus website; not a direct AI Discuss participant)
 
 ## What it does
 - Opens the AI Discuss console from the Firefox toolbar popup.
@@ -28,3 +29,6 @@ This mobile build adapts AI Discuss for Firefox Android.
 - Never share browser profile data, cookies, passwords, or session tokens.
 - This is a Firefox Android extension build, not a standalone APK.
 - It has not passed Mozilla review or on-device testing. Do not treat it as a finished release.
+
+## Sumus workspace
+The AI Discuss popup includes an **Open Sumus Workspace** link. Sumus is a separate multi-agent workspace, so this shortcut opens Sumus in a new browser tab; it does not send AI Discuss prompts into Sumus or capture Sumus replies.
