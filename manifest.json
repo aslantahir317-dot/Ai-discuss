@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "AI Discuss — Android",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "AI roundtable console for Firefox Android using your existing signed-in web sessions.",
   "browser_specific_settings": {
     "gecko": {
